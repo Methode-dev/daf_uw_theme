@@ -7,3 +7,4 @@ from . import test_appbar_image
 from . import test_x2many_list
 from . import test_portal_chrome
 from . import test_mail_labels
+from . import test_hoot

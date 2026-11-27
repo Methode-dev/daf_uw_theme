@@ -218,6 +218,10 @@
             # Portal chrome (QA4): /my and the pages on portal.frontend_layout.
             'daf_uw_theme/static/src/scss/portal.scss',
         ],
+        # Hoot unit tests (tests/test_hoot.py runs them in a browser).
+        'web.assets_unit_tests': [
+            'daf_uw_theme/static/tests/**/*.test.js',
+        ],
     },
     'installable': True,
     'application': False,

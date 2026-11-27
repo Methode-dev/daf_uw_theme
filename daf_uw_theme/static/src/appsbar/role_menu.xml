@@ -21,9 +21,13 @@
                     t-att-class="{ 'm-role-active': isRoleItemActive(item), 'm-role-tbd': item.tbd }"
                     t-att-aria-current="isRoleItemActive(item) ? 'page' : false"
                     t-att-data-menu-xmlid="item.xmlid"
+                    t-att-title="item.label"
                     t-on-click.prevent="() => this.onRoleItemClick(item)"
-                    t-out="item.label"
-                  />
+                  >
+                    <!-- QA9 §4.6: alone in the icon-only bar. -->
+                    <i t-if="item.icon" t-att-class="'fa fa-fw m-role-icon ' + item.icon" aria-hidden="true"/>
+                    <span class="m-role-label" t-out="item.label"/>
+                  </a>
                 </li>
               </t>
             </ul>

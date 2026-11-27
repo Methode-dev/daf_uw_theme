@@ -45,7 +45,9 @@
     }
 
     .m-role-link {
-        display: block;
+        display: flex;
+        align-items: center;
+        gap: var(--m-space-2);
         padding: var(--m-space-1) var(--m-space-2);
         border-radius: var(--m-radius-control);
         color: var(--m-text);
@@ -70,6 +72,17 @@
             font-weight: 600;
         }
 
+        // QA9 §4.6: an icon before every entry.
+        .m-role-icon {
+            flex: 0 0 auto;
+            color: var(--m-text-secondary);
+            font-size: 1rem;
+        }
+
+        &.m-role-active .m-role-icon {
+            color: var(--m-accent);
+        }
+
         // Not built yet: on screen, quieter, and says so when clicked.
         &.m-role-tbd {
             color: var(--m-text-secondary);
@@ -77,25 +90,36 @@
     }
 }
 
-// Icon-only: MuK's icons come back, the text menu would not fit.
-.mk_sidebar_type_small {
-    .mk_apps_sidebar_panel .mk_apps_sidebar .mk_apps_sidebar_menu.m-stock-apps {
-        display: flex;
-    }
-
+// Icon-only (QA9 §4.6): the role menu stays, as its icons; the label is the
+// entry's title. MuK's list of apps is left for anybody with no layout.
+@mixin m-role-menu-icons-only {
     .mk_apps_sidebar .m-role-menu {
-        display: none;
+        align-items: center;
+        gap: var(--m-space-2);
+        padding: var(--m-space-2) 0;
+
+        .m-role-heading,
+        .m-role-label {
+            display: none;
+        }
+
+        .m-role-link {
+            justify-content: center;
+            padding: var(--m-space-2);
+        }
+
+        .m-role-icon {
+            font-size: 1.15rem;
+        }
     }
+}
+
+.mk_sidebar_type_small {
+    @include m-role-menu-icons-only;
 }
 
 @include media-breakpoint-only(md) {
     .mk_sidebar_type_large {
-        .mk_apps_sidebar_panel .mk_apps_sidebar .mk_apps_sidebar_menu.m-stock-apps {
-            display: flex;
-        }
-
-        .mk_apps_sidebar .m-role-menu {
-            display: none;
-        }
+        @include m-role-menu-icons-only;
     }
 }
