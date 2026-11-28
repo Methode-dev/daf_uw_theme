@@ -45,6 +45,10 @@ export const LAYOUTS = [
                     tbd(_t("Statistics"), "fa-bar-chart"),
                     tbd(_t("Announcements"), "fa-bullhorn"),
                     tbd(_t("Service status"), "fa-heartbeat"),
+                    // The e-mail delivery log (DAF spec QA9-daf-email-console
+                    // §4): the Broker Manager and the Super Admin only, so it is
+                    // left out for the others like any menu they cannot open.
+                    menu(_t("E-mails"), "fa-envelope-o", "daf_base.menu_daf_mail"),
                 ],
             },
             {
