@@ -225,5 +225,9 @@
     },
     'installable': True,
     'application': False,
-    'auto_install': False,
+    # Installed with the portal, which every DAF database has (daf_base
+    # depends on it); aura_backend_theme and muk_web_appsbar come along as
+    # dependencies. Odoo installs an auto_install module once the listed
+    # dependencies are installed, then the rest of its `depends`.
+    'auto_install': ['portal'],
 }
