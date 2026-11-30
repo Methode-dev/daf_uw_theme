@@ -32,11 +32,32 @@
  * as stock does.  "Cancel" is the only way to throw edits away.  Changing that
  * would mean adding a "discard changes?" prompt on every exit path.
  */
-import { useRef, useSubEnv } from "@odoo/owl";
+import { onWillUpdateProps, useRef, useSubEnv } from "@odoo/owl";
 import { patch } from "@web/core/utils/patch";
+import { X2ManyField } from "@web/views/fields/x2many/x2many_field";
 import { FormController } from "@web/views/form/form_controller";
 import { FormStatusIndicator } from "@web/views/form/form_status_indicator/form_status_indicator";
 import { SettingsFormController } from "@web/webclient/settings_form_view/settings_form_controller";
+
+/**
+ * A list field fixes its `edit` action from the form's mode when it is
+ * created (`crudOptions.edit = record.isInEdition`) and core never refreshes
+ * it: core never switches a mounted form between read and edition, this
+ * toggle does.  Left alone, a form opened read-only kept `edit: false` after
+ * "Edit", so the existing lines of its lists stayed read-only (cells flagged
+ * `o_readonly_modifier`, no input) while a line added by hand was editable.
+ * The same, the other way round, after "Save".  Keep the action in step with
+ * the form.
+ */
+patch(X2ManyField.prototype, {
+    setup() {
+        super.setup(...arguments);
+        // After core's own onWillUpdateProps, which rebuilds the actions.
+        onWillUpdateProps((nextProps) => {
+            this.activeActions.edit = nextProps.record.isInEdition;
+        });
+    },
+});
 
 patch(FormStatusIndicator.prototype, {
     setup() {

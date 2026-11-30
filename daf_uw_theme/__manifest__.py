@@ -92,6 +92,11 @@
             'daf_uw_theme/static/src/appsbar/role_menu.scss',
             # User menu: drop "My Odoo.com Account".
             'daf_uw_theme/static/src/user_menu/user_menu_items.js',
+            # Page transitions between actions (open record, breadcrumb back,
+            # menu / app switch, doAction redirects) + dropdown open motion.
+            # JS + SCSS are one change; the durations are mirrored in both.
+            'daf_uw_theme/static/src/webclient/action_transition.js',
+            'daf_uw_theme/static/src/webclient/action_transition.scss',
             # muk_web_appsbar's sidebar in the navbar's material.  Overrides
             # only — MuK is vendored and its sheet is left untouched.
             'daf_uw_theme/static/src/scss/appsbar.scss',
@@ -213,8 +218,16 @@
             # Portal chrome (QA4): /my and the pages on portal.frontend_layout.
             'daf_uw_theme/static/src/scss/portal.scss',
         ],
+        # Hoot unit tests (tests/test_hoot.py runs them in a browser).
+        'web.assets_unit_tests': [
+            'daf_uw_theme/static/tests/**/*.test.js',
+        ],
     },
     'installable': True,
     'application': False,
-    'auto_install': False,
+    # Installed with the portal, which every DAF database has (daf_base
+    # depends on it); aura_backend_theme and muk_web_appsbar come along as
+    # dependencies. Odoo installs an auto_install module once the listed
+    # dependencies are installed, then the rest of its `depends`.
+    'auto_install': ['portal'],
 }

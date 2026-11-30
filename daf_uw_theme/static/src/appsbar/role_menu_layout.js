@@ -24,13 +24,15 @@ import { user } from "@web/core/user";
 const STAFF_ROOT = "daf_base.menu_daf_root";
 const BROKER_ROOT = "daf_policy.menu_daf_client_broker";
 
-const tbd = (label) => ({ label, tbd: true });
+// `icon`: a Font Awesome 4.7 class, the same for an entry in both layouts
+// (QA9 §4.6); it stands alone, the label as its title, in the icon-only bar.
+const tbd = (label, icon) => ({ label, icon, tbd: true });
 // `sections`: the menu whose sub-menus the top navbar lists, when it is not the
 // entry's own (the price grids sit in "Configuration" and share its menu).
-const menu = (label, xmlid, sections) => ({ label, xmlid, sections });
+const menu = (label, icon, xmlid, sections) => ({ label, icon, xmlid, sections });
 // Odoo's own apps: for the DAF Super Admin only (and only when the menu is
 // theirs to open).
-const admin = (label, xmlid) => ({ label, xmlid, superAdmin: true });
+const admin = (label, icon, xmlid) => ({ label, icon, xmlid, superAdmin: true });
 
 export const LAYOUTS = [
     {
@@ -39,10 +41,14 @@ export const LAYOUTS = [
             {
                 heading: _t("Dashboard"),
                 items: [
-                    menu(_t("Home"), "daf_base.menu_daf_dashboard"),
-                    tbd(_t("Statistics")),
-                    tbd(_t("Announcements")),
-                    tbd(_t("Service status")),
+                    menu(_t("Home"), "fa-home", "daf_base.menu_daf_dashboard"),
+                    tbd(_t("Statistics"), "fa-bar-chart"),
+                    tbd(_t("Announcements"), "fa-bullhorn"),
+                    tbd(_t("Service status"), "fa-heartbeat"),
+                    // The e-mail delivery log (DAF spec QA9-daf-email-console
+                    // §4): the Broker Manager and the Super Admin only, so it is
+                    // left out for the others like any menu they cannot open.
+                    menu(_t("E-mails"), "fa-envelope-o", "daf_base.menu_daf_mail"),
                 ],
             },
             {
@@ -51,18 +57,18 @@ export const LAYOUTS = [
                     // The DAF staff list: the User Manager role and the Super
                     // Admin only (spec 270, AC-270-20), so it is left out for
                     // the others like any menu they cannot open.
-                    menu(_t("Admin"), "daf_base.menu_daf_staff"),
-                    menu(_t("Brokers"), "daf_base.menu_daf_brokers"),
-                    menu(_t("Clients"), "daf_base.menu_daf_client"),
+                    menu(_t("Admin"), "fa-shield", "daf_base.menu_daf_staff"),
+                    menu(_t("Brokers"), "fa-briefcase", "daf_base.menu_daf_brokers"),
+                    menu(_t("Clients"), "fa-users", "daf_base.menu_daf_client"),
                 ],
             },
             {
                 heading: _t("Financial management"),
                 items: [
-                    menu(_t("Contracts"), "daf_base.menu_daf_contract"),
-                    menu(_t("Quotes"), "daf_base.menu_daf_quote"),
-                    menu(_t("Portfolio"), "daf_base.menu_daf_portfolio"),
-                    tbd(_t("Billing")),
+                    menu(_t("Contracts"), "fa-file-text-o", "daf_base.menu_daf_contract"),
+                    menu(_t("Quotes"), "fa-calculator", "daf_base.menu_daf_quote"),
+                    menu(_t("Portfolio"), "fa-folder-open-o", "daf_base.menu_daf_portfolio"),
+                    tbd(_t("Billing"), "fa-credit-card"),
                 ],
             },
             {
@@ -70,21 +76,22 @@ export const LAYOUTS = [
                 items: [
                     menu(
                         _t("Price grids"),
+                        "fa-table",
                         "daf_pricing.menu_daf_price_grid",
                         "daf_base.menu_daf_configuration"
                     ),
-                    menu(_t("Products"), "daf_product.menu_daf_product"),
+                    menu(_t("Products"), "fa-th-large", "daf_product.menu_daf_product"),
                 ],
             },
             {
-                items: [menu(_t("Signatures"), "sign_methode.menu_sign_root")],
+                items: [menu(_t("Signatures"), "fa-pencil-square-o", "sign_methode.menu_sign_root")],
             },
             {
                 heading: _t("Administration"),
                 items: [
-                    admin(_t("Settings"), "base.menu_administration"),
-                    admin(_t("Apps"), "base.menu_management"),
-                    admin(_t("Job Queue"), "queue_job.menu_queue_job_root"),
+                    admin(_t("Settings"), "fa-cog", "base.menu_administration"),
+                    admin(_t("Apps"), "fa-cubes", "base.menu_management"),
+                    admin(_t("Job Queue"), "fa-tasks", "queue_job.menu_queue_job_root"),
                 ],
             },
         ],
@@ -94,13 +101,13 @@ export const LAYOUTS = [
         sections: [
             {
                 items: [
-                    { label: _t("Home"), href: "/odoo" },
-                    menu(_t("Products"), "daf_product.menu_daf_product_tiles"),
-                    menu(_t("Clients"), "daf_policy.menu_daf_client_broker"),
-                    menu(_t("Quotes"), "daf_policy.menu_daf_quote_broker"),
-                    tbd(_t("Contracts")),
-                    tbd(_t("Portfolio")),
-                    tbd(_t("Statistics")),
+                    { label: _t("Home"), icon: "fa-home", href: "/odoo" },
+                    menu(_t("Products"), "fa-th-large", "daf_product.menu_daf_product_tiles"),
+                    menu(_t("Clients"), "fa-users", "daf_policy.menu_daf_client_broker"),
+                    menu(_t("Quotes"), "fa-calculator", "daf_policy.menu_daf_quote_broker"),
+                    tbd(_t("Contracts"), "fa-file-text-o"),
+                    tbd(_t("Portfolio"), "fa-folder-open-o"),
+                    tbd(_t("Statistics"), "fa-bar-chart"),
                 ],
             },
         ],
