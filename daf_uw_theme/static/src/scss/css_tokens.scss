@@ -280,6 +280,9 @@ body,
 // than its predecessor did (--m-text-secondary on the tinted page: 4.06 / 4.32
 // / 4.23 / 4.60 vs the old 4.00 / 4.31 / 4.21 / 4.58).  Every contrast figure
 // in the token block therefore still holds.  Raise one and re-run them.
+// Three pools, and the bottom-right one softer (25% -> 18%), since 2026-11-24:
+// fewer gradients on every page.  Lowering one only lightens the page, so the
+// ceilings above still hold.
 .o_web_client {
     background-image:
         radial-gradient(48% 55% at 0% 0%,
@@ -287,9 +290,7 @@ body,
         radial-gradient(38% 45% at 92% 6%,
             #{"color-mix(in srgb, var(--m-secondary) 15%, transparent)"}, transparent 72%),
         radial-gradient(52% 55% at 100% 100%,
-            #{"color-mix(in srgb, #5B8EFF 25%, transparent)"}, transparent 72%),
-        radial-gradient(40% 40% at 30% 100%,
-            #{"color-mix(in srgb, var(--m-primary) 11%, transparent)"}, transparent 72%);
+            #{"color-mix(in srgb, #5B8EFF 18%, transparent)"}, transparent 72%);
     background-attachment: fixed;
 }
 
