@@ -108,6 +108,21 @@ export const LAYOUTS = [
                     tbd(_t("Contracts"), "fa-file-text-o"),
                     tbd(_t("Portfolio"), "fa-folder-open-o"),
                     tbd(_t("Statistics"), "fa-bar-chart"),
+                    // The Account Holder's own screens (daf_base, daf_onboarding):
+                    // left out for everybody else like any menu they cannot
+                    // open, so a collaborator or a sub-branch's user sees
+                    // neither. Without an entry here the sidebar never draws
+                    // them, whatever the menu says.
+                    menu(
+                        _t("Collaborators"),
+                        "fa-user-plus",
+                        "daf_base.menu_daf_collaborators_broker"
+                    ),
+                    menu(
+                        _t("Sub-branches"),
+                        "fa-sitemap",
+                        "daf_onboarding.menu_daf_sub_branches"
+                    ),
                 ],
             },
         ],

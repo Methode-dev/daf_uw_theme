@@ -979,6 +979,18 @@ msgstr "Courtiers"
 #. module: daf_uw_theme
 #. odoo-javascript
 #: code:addons/daf_uw_theme/static/src/appsbar/role_menu_layout.js:0
+msgid "Collaborators"
+msgstr "Collaborateurs"
+
+#. module: daf_uw_theme
+#. odoo-javascript
+#: code:addons/daf_uw_theme/static/src/appsbar/role_menu_layout.js:0
+msgid "Sub-branches"
+msgstr "Mandataires"
+
+#. module: daf_uw_theme
+#. odoo-javascript
+#: code:addons/daf_uw_theme/static/src/appsbar/role_menu_layout.js:0
 msgid "Clients"
 msgstr "Clients"
 

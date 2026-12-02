@@ -31,6 +31,15 @@
  * attributes, not mobile.  Hidden while records are selected (owner decision:
  * importing is not an action ON a selection).
  *
+ * ⚠ `create="false"` DOES NOT MEAN "CANNOT IMPORT".  Core reads the view's
+ *   `create` attribute because for a stock list "New" and "Import" are the
+ *   same right.  Many lists here hide "New" because creation goes through a
+ *   dialog or a wizard (quotes, contracts, firms...), and they lost Import
+ *   with it.  For those, ask core's predicate again with `create` out of the
+ *   way (it still honours `import="false"`, the action type and the screen),
+ *   then the server: Import is offered where the user may create the model
+ *   (`has_access`), never where an import could only end in an access error.
+ *
  * ⚠ NO DEPENDENCY ON base_import.  Its entry is looked up by key when the
  * buttons start, i.e. long after every asset module has loaded, so asset order
  * does not matter, and without base_import the key is simply absent: no
@@ -46,6 +55,7 @@
  */
 import { Component, onWillStart } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
+import { exprToBoolean } from "@web/core/utils/strings";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
@@ -78,14 +88,38 @@ export class DataTransferButtons extends Component {
 
     setup() {
         this.action = useService("action");
+        this.orm = useService("orm");
         this.importTitle = _t("Import records");
         this.exportTitle = _t("Export");
         // ⚠ Evaluated once, at start: everything the import predicate reads is
-        // fixed for the controller's life (arch, action type, screen size class).
+        // fixed for the controller's life (arch, action type, screen size class,
+        // the user's rights on the model).
         // The selection is a prop, so selecting re-renders without re-asking.
         onWillStart(async () => {
-            this.canImport = await isCogItemDisplayed(IMPORT_COG_KEY, this.env);
+            this.canImport = await this.isImportAvailable();
         });
+    }
+
+    /** Core's answer, or, for a view that only hides "New", the user's right to create. */
+    async isImportAvailable() {
+        if (await isCogItemDisplayed(IMPORT_COG_KEY, this.env)) {
+            return true;
+        }
+        const arch = this.env.config?.viewArch;
+        if (!arch || exprToBoolean(arch.getAttribute("create"), true)) {
+            return false; // core said no for a reason other than `create`
+        }
+        const withoutCreate = arch.cloneNode(false);
+        withoutCreate.removeAttribute("create");
+        const probe = {
+            config: { ...this.env.config, viewArch: withoutCreate },
+            isSmall: this.env.isSmall,
+        };
+        if (!(await isCogItemDisplayed(IMPORT_COG_KEY, probe))) {
+            return false;
+        }
+        const { resModel } = this.env.searchModel;
+        return Boolean(await this.orm.call(resModel, "has_access", [[], "create"]));
     }
 
     get showImport() {

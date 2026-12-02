@@ -36,3 +36,13 @@ test("an entry has the same icon in both layouts", () => {
         icons.set(label, item.icon);
     }
 });
+
+// The holder's own screens (daf_base's « Collaborateurs », daf_onboarding's
+// « Mandataires ») are menus of their own: without an entry here the sidebar
+// never draws them, and a holder can only reach them by typing the URL.
+test("the broker layout lists the holder's screens", () => {
+    const broker = LAYOUTS.find((layout) => layout.root === "daf_policy.menu_daf_client_broker");
+    const xmlids = broker.sections.flatMap((section) => section.items).map((item) => item.xmlid);
+    expect(xmlids).toInclude("daf_base.menu_daf_collaborators_broker");
+    expect(xmlids).toInclude("daf_onboarding.menu_daf_sub_branches");
+});
