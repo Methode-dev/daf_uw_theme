@@ -46,3 +46,15 @@ test("the broker layout lists the holder's screens", () => {
     expect(xmlids).toInclude("daf_base.menu_daf_collaborators_broker");
     expect(xmlids).toInclude("daf_onboarding.menu_daf_sub_branches");
 });
+
+// « Contrats » was a "not available yet" placeholder while the broker's contracts
+// screen already existed: a greyed entry nobody could open.
+test("the broker's Contracts entry opens the contracts screen, not a placeholder", () => {
+    allowTranslations();
+    const broker = LAYOUTS.find((layout) => layout.root === "daf_policy.menu_daf_client_broker");
+    const contracts = broker.sections
+        .flatMap((section) => section.items)
+        .find((item) => item.label.toString() === "Contracts");
+    expect(contracts.tbd).not.toBe(true);
+    expect(contracts.xmlid).toBe("daf_policy.menu_daf_contract_broker");
+});

@@ -105,7 +105,12 @@ export const LAYOUTS = [
                     menu(_t("Products"), "fa-th-large", "daf_product.menu_daf_product_tiles"),
                     menu(_t("Clients"), "fa-users", "daf_policy.menu_daf_client_broker"),
                     menu(_t("Quotes"), "fa-calculator", "daf_policy.menu_daf_quote_broker"),
-                    tbd(_t("Contracts"), "fa-file-text-o"),
+                    // The contracts list, and the credit notes below it in the navbar.
+                    menu(
+                        _t("Contracts"),
+                        "fa-file-text-o",
+                        "daf_policy.menu_daf_contract_broker"
+                    ),
                     tbd(_t("Portfolio"), "fa-folder-open-o"),
                     tbd(_t("Statistics"), "fa-bar-chart"),
                     // The Account Holder's own screens (daf_base, daf_onboarding):
