@@ -45,6 +45,7 @@ test("the broker layout lists the holder's screens", () => {
     const xmlids = broker.sections.flatMap((section) => section.items).map((item) => item.xmlid);
     expect(xmlids).toInclude("daf_base.menu_daf_collaborators_broker");
     expect(xmlids).toInclude("daf_onboarding.menu_daf_sub_branches");
+    expect(xmlids).toInclude("daf_onboarding.menu_daf_partnership");
 });
 
 // « Contrats » was a "not available yet" placeholder while the broker's contracts

@@ -128,6 +128,13 @@ export const LAYOUTS = [
                         "fa-sitemap",
                         "daf_onboarding.menu_daf_sub_branches"
                     ),
+                    // The firm's file and, once active, its pricelist: a portal page
+                    // reached by a menu of daf_onboarding (an act_url).
+                    menu(
+                        _t("My Partnership"),
+                        "fa-handshake-o",
+                        "daf_onboarding.menu_daf_partnership"
+                    ),
                 ],
             },
         ],
