@@ -65,13 +65,23 @@ class MethodeDashboardWidget(models.Model):
     # -side, so there is no invalidation story to get wrong.
     # -------------------------------------------------------------------------
     @api.model
-    def _layout_payload(self):
-        """This user's grid: placements, plus the catalogue to render them from."""
+    def _layout_payload(self, ensure=True):
+        """This user's grid: placements, plus the catalogue to render them from.
+
+        ``ensure=False`` is for session_info, which 19.0 serves on a read-only
+        cursor: it creates nothing, and says (``needs_layout``) that the grid is
+        still to be made, which the dashboard asks for by RPC
+        (``dashboard_ensure_layout``), on a read/write cursor.
+        """
         placements = self.search([('user_id', '=', self.env.uid)])
-        if not placements:
-            placements = self._ensure_default_layout()
         widget_type = self.env['methode.dashboard.widget.type']
+        if not placements and ensure:
+            placements = self._ensure_default_layout()
+        needs_layout = bool(
+            not placements and not ensure and widget_type.search_count(
+                [('is_default', '=', True), ('zone', '=', 'grid')]))
         return {
+            'needs_layout': needs_layout,
             'placements': [
                 {
                     'id': placement.id,
@@ -174,6 +184,12 @@ class MethodeDashboardWidget(models.Model):
                 'hint': _("Records you edit will show up here."),
             },
         }
+
+    @api.model
+    def dashboard_ensure_layout(self):
+        """Make the user's grid on their first visit (it is not made in
+        session_info, which is read-only) and return the whole layout."""
+        return self._layout_payload()
 
     @api.model
     def action_reset_layout(self):

@@ -59,3 +59,13 @@ test("the broker's Contracts entry opens the contracts screen, not a placeholder
     expect(contracts.tbd).not.toBe(true);
     expect(contracts.xmlid).toBe("daf_policy.menu_daf_contract_broker");
 });
+
+// US 3.0.07 / spec RBAC D18: « Audit » replaces « E-mails » in the staff
+// sidebar (the e-mails, the attestation logs and the view-as journals sit
+// under it).
+test("the staff layout lists Audit, not E-mails", () => {
+    const staff = LAYOUTS.find((layout) => layout.root === "daf_base.menu_daf_root");
+    const xmlids = staff.sections.flatMap((section) => section.items).map((item) => item.xmlid);
+    expect(xmlids).toInclude("daf_base.menu_daf_audit");
+    expect(xmlids).not.toInclude("daf_base.menu_daf_mail");
+});

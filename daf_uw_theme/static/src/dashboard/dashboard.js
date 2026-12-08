@@ -538,6 +538,13 @@ export class HomeDashboard extends Component {
         usePackedGrid("grid");
 
         onWillStart(async () => {
+            // A first visit: session_info is read-only and made no grid, so it
+            // is made here, then everything below is the same as ever.
+            if (payload.needs_layout) {
+                await this._applyLayout(
+                    await this.orm.call("methode.dashboard.widget", "dashboard_ensure_layout", [])
+                );
+            }
             // Everything the screen needs, in parallel — one slow zone must not
             // hold the others back, and `loading` covers them all so the skeleton
             // is shown until the page can be drawn in full.
