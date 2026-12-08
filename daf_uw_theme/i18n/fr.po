@@ -167,6 +167,12 @@ msgid "An unpaid customer invoice raises a dashboard banner once it is this many
 msgstr "Une facture client impayée déclenche une bannière sur le tableau de bord dès qu'elle dépasse ce nombre de jours après sa date d'échéance."
 
 #. module: daf_uw_theme
+#. odoo-javascript
+#: code:addons/daf_uw_theme/static/src/appsbar/role_menu_layout.js:0
+msgid "Audit"
+msgstr "Audit"
+
+#. module: daf_uw_theme
 #: model:ir.model.fields.selection,name:daf_uw_theme.selection__methode_dashboard_widget_type__render__chart
 msgid "Chart"
 msgstr "Graphique"
@@ -951,12 +957,6 @@ msgstr "Annonces"
 #: code:addons/daf_uw_theme/static/src/appsbar/role_menu_layout.js:0
 msgid "Service status"
 msgstr "État des services"
-
-#. module: daf_uw_theme
-#. odoo-javascript
-#: code:addons/daf_uw_theme/static/src/appsbar/role_menu_layout.js:0
-msgid "E-mails"
-msgstr "E-mails"
 
 #. module: daf_uw_theme
 #. odoo-javascript

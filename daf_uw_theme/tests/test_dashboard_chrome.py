@@ -125,6 +125,18 @@ class TestDashboardChrome(TransactionCase):
             self.assertTrue(shortcut["action"], "a shortcut with no action is decoration")
 
     # --- Preferences ---------------------------------------------------------
+    def test_the_session_payload_creates_no_row(self):
+        """session_info is read-only in 19.0: it reads the defaults and makes
+        no preferences row (the first save does)."""
+        self.Prefs.sudo().search([("user_id", "=", self.user.id)]).unlink()
+        payload = self.Prefs.with_user(self.user)._preferences_payload(ensure=False)
+        self.assertEqual(payload["row_limit"], 5)
+        self.assertEqual(payload["layout_density"], "comfortable")
+        self.assertFalse(
+            self.Prefs.sudo().search([("user_id", "=", self.user.id)]),
+            "reading the session payload must not write",
+        )
+
     def test_preferences_default_and_are_created_once(self):
         payload = self.Prefs.with_user(self.user)._preferences_payload()
         self.assertTrue(payload["show_stats_row"])

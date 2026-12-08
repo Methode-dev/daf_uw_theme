@@ -49,6 +49,27 @@ class TestDashboardDispatch(TransactionCase):
         self.assertEqual(act["render"], "activities")
         self.assertEqual(act["fetch_method"], "dashboard_fetch_activities")
 
+    def test_session_info_never_writes_the_layout(self):
+        """session_info is served on a read-only cursor in 19.0: the payload it
+        ships creates no row, says the layout is still to be made, and the
+        dashboard's own RPC makes it (read/write)."""
+        self.Widget.search([("user_id", "=", self.user.id)]).unlink()
+        widget = self.Widget.with_user(self.user)
+        payload = widget._layout_payload(ensure=False)
+        self.assertEqual(payload["placements"], [])
+        self.assertTrue(payload["needs_layout"], "the layout is still to be made")
+        self.assertFalse(
+            self.Widget.search([("user_id", "=", self.user.id)]),
+            "session_info created no placement",
+        )
+        made = widget.dashboard_ensure_layout()
+        self.assertTrue(made["placements"], "the RPC made the user's grid")
+        self.assertFalse(made["needs_layout"])
+        self.assertEqual(
+            len(self.Widget.search([("user_id", "=", self.user.id)])),
+            len(made["placements"]),
+        )
+
     def test_only_grid_types_are_placed(self):
         # A stats-zone type must never end up as a user placement.
         self.Type.create({

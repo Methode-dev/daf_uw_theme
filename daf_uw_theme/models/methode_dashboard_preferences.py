@@ -84,16 +84,22 @@ class MethodeDashboardPreferences(models.Model):
         return preferences
 
     @api.model
-    def _preferences_payload(self):
-        """The shape the client reads out of session_info."""
-        preferences = self._get_for_user()
-        return {
-            'show_stats_row': preferences.show_stats_row,
-            'show_insights': preferences.show_insights,
-            'show_shortcuts': preferences.show_shortcuts,
-            'layout_density': preferences.layout_density,
-            'row_limit': preferences.row_limit,
-        }
+    def _preferences_payload(self, ensure=True):
+        """The shape the client reads out of session_info.
+
+        ``ensure=False`` (session_info, served on a read-only cursor in 19.0)
+        creates nothing: a user with no row yet gets the field defaults, and
+        the row is made on their first save.
+        """
+        keys = ['show_stats_row', 'show_insights', 'show_shortcuts',
+                'layout_density', 'row_limit']
+        if ensure:
+            preferences = self._get_for_user()
+            return {key: preferences[key] for key in keys}
+        preferences = self.search([('user_id', '=', self.env.uid)], limit=1)
+        if preferences:
+            return {key: preferences[key] for key in keys}
+        return self.default_get(keys)
 
     def _dismissed(self):
         """Parsed dismissal map, tolerant of anything that is not valid JSON."""
